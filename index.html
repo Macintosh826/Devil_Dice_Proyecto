@@ -66,6 +66,16 @@
                 <div id="game-message" class="message">¡Lanza los dados para comenzar!</div>
             </section>
         </main>
+        
+        <aside class="rules-box">
+            <h2>CÓMO JUGAR DEVIL DICE</h2>
+            <p>Tienes <strong>10 turnos</strong> para conseguir los <strong>4 combos obligatorios</strong> y desbloquear los hallazgos académicos del proyecto.</p>
+            <ul>
+                <li><strong>Lanzar y retener:</strong> Pulsa <em>LANZAR DADOS</em> y haz clic sobre los dados que quieras guardar (se marcarán en dorado).</li>
+                <li><strong>Combos:</strong> <em>Trío</em> (3 iguales), <em>Full House</em> (3 iguales + 2 iguales), <em>Escalera</em> (4 valores consecutivos) y <em>Cinco Iguales</em> (5 iguales).</li>
+                <li><strong>Validar:</strong> Cuando cumplas un combo, pulsa <em>Validar</em> para reclamar su recompensa.</li>
+            </ul>
+        </aside>
     </div>
 
     <!-- JUEGO 2: CRESCENT SOLITAIRE -->
@@ -97,6 +107,16 @@
 
             <div class="outer-piles-grid" id="outer-piles-container"></div>
         </div>
+        
+        <aside class="rules-box">
+            <h2>CÓMO JUGAR CRESCENT SOLITAIRE</h2>
+            <p>El objetivo es completar las <strong>8 bases centrales</strong> (4 superiores desde <strong>K</strong> bajando hasta <strong>A</strong> y 4 inferiores desde <strong>A</strong> subiendo hasta <strong>K</strong>) respetando el palo.</p>
+            <ul>
+                <li><strong>Mover cartas:</strong> Haz clic en la carta superior de una pila exterior y luego haz clic en una base compatible del mismo palo.</li>
+                <li><strong>Barajar / Rotar:</strong> Tienes <strong>6 usos</strong> del botón <em>BARAJAR</em> para rotar las pilas exteriores cuando no tengas movimientos útiles.</li>
+                <li><strong>Recompensa:</strong> Completa todas las bases para desbloquear el video de entrevista del proyecto.</li>
+            </ul>
+        </aside>
     </div>
 
     <!-- JUEGO 3: OCHO LOCO (CRAZY EIGHTS) -->
@@ -138,6 +158,16 @@
                 <button class="btn-primary btn-alt" onclick="initCrazyEightsGame()">REINICIAR</button>
             </div>
         </div>
+        
+        <aside class="rules-box">
+            <h2>CÓMO JUGAR OCHO LOCO</h2>
+            <p>Sé el primero en quedarte sin cartas en la mano descartando cartas que coincidan en <strong>palo activo</strong> o <strong>valor</strong> con la carta de la mesa.</p>
+            <ul>
+                <li><strong>Jugar cartas:</strong> Selecciona una o varias cartas del mismo valor y pulsa <em>CONFIRMAR JUGADA</em>.</li>
+                <li><strong>Cartas 8 (comodín):</strong> Un <strong>8</strong> se puede jugar en cualquier momento y te permite elegir un nuevo palo en el modal.</li>
+                <li><strong>Robar o pasar:</strong> Si no puedes jugar, haz clic en el <em>MAZO</em> para robar; tras robar, puedes jugar o <em>PASAR TURNO</em>.</li>
+            </ul>
+        </aside>
     </div>
 
     <!-- JUEGO 4: GO FISH (VE A PESCAR) -->
@@ -213,6 +243,16 @@
                 <button class="suit-btn red" onclick="selectSuit('♦')">♦</button>
             </div>
         </div>
+        
+        <aside class="rules-box">
+            <h2>CÓMO JUGAR VE A PESCAR (GO FISH)</h2>
+            <p>Reúne <strong>4 cartas del mismo rango</strong> para formar un <strong>libro</strong>. Gana quien tenga más libros al final de la partida.</p>
+            <ul>
+                <li><strong>Pedir cartas:</strong> En tu turno, elige un oponente (si hay más de 2 jugadores) y un rango que ya tengas en tu mano.</li>
+                <li><strong>¡Ve a pescar!:</strong> Si el rival no tiene ese rango, haz clic en <em>Mesa (Pescar)</em> para robar una carta; si sacas el rango pedido, repites turno.</li>
+                <li><strong>Recompensa:</strong> Al terminar la partida y mostrarse el resultado, podrás acceder al sitio web de la investigación.</li>
+            </ul>
+        </aside>
     </div>
 
     <script src="script.js"></script>
