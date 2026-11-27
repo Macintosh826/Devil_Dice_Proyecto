@@ -250,6 +250,12 @@ h2 {
 .card-slot.red { color: #D32F2F; }
 .card-slot.black { color: #212121; }
 
+.card-slot.selected {
+    transform: translateY(-8px);
+    border-color: var(--accent-gold);
+    box-shadow: 0 0 10px var(--accent-gold);
+}
+
 .outer-piles-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -606,4 +612,183 @@ h2 {
     border-radius: 6px;
     border: 2px solid var(--accent-gold);
     margin-top: 10px;
+}
+/* ==========================================
+   CUADRO DE INSTRUCCIONES DORADO BAJO CADA JUEGO
+   ========================================== */
+.rules-box {
+    max-width: 900px;
+    margin: 24px auto 10px;
+    background: rgba(10, 34, 34, 0.92);
+    border: 2px solid var(--accent-gold);
+    border-radius: 8px;
+    padding: 18px 22px;
+    color: var(--accent-gold);
+    box-shadow: 0 0 14px rgba(255, 199, 0, 0.14);
+    box-sizing: border-box;
+}
+
+.rules-box h2 {
+    color: var(--accent-gold);
+    border-bottom: 1px dashed rgba(255, 199, 0, 0.45);
+    margin-top: 0;
+    margin-bottom: 12px;
+    font-size: 0.85rem;
+}
+
+.rules-box p {
+    margin: 0 0 10px;
+    line-height: 1.5;
+    font-size: 0.95rem;
+    color: var(--accent-gold);
+}
+
+.rules-box ul {
+    margin: 0;
+    padding-left: 20px;
+    line-height: 1.55;
+    font-size: 0.92rem;
+    color: var(--accent-gold);
+}
+
+.rules-box li {
+    margin-bottom: 6px;
+}
+
+/* ==========================================
+   AJUSTES RESPONSIVE PARA MÓVILES
+   ========================================== */
+@media (max-width: 768px) {
+    body {
+        padding: 12px;
+    }
+
+    h1 {
+        font-size: 1rem;
+        line-height: 1.45;
+    }
+
+    .selector-container {
+        margin: 16px auto;
+        padding: 18px;
+    }
+
+    .btn-selector {
+        font-size: 0.7rem;
+        padding: 14px 12px;
+        line-height: 1.4;
+    }
+
+    .game-board {
+        grid-template-columns: 1fr;
+    }
+
+    /* Dados */
+    .dice-container {
+        gap: 8px;
+        margin: 20px 0;
+        flex-wrap: wrap;
+    }
+
+    .die {
+        width: 48px;
+        height: 48px;
+        font-size: 1.15rem;
+    }
+
+    .combo-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    /* Crescent Solitaire */
+    .crescent-board,
+    .crazyeights-board,
+    .gf-table {
+        padding: 12px;
+    }
+
+    .foundation-row {
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .card-slot {
+        width: 48px;
+        height: 70px;
+        font-size: 0.85rem;
+    }
+
+    .outer-piles-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+    }
+
+    /* Ocho Loco y cartas comunes */
+    .controls-ce {
+        grid-template-columns: 1fr;
+    }
+
+    .ce-card {
+        width: 52px;
+        height: 78px;
+        font-size: 0.85rem;
+        padding: 4px;
+    }
+
+    .ce-card .suit-center {
+        font-size: 1.2rem;
+    }
+
+    /* Go Fish */
+    .gf-opponents {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .gf-opponent-box {
+        flex: 1 1 calc(50% - 8px);
+        min-width: 110px;
+        box-sizing: border-box;
+    }
+
+    .gf-fish-pool {
+        width: min(220px, 100%);
+        height: 85px;
+    }
+
+    .rules-box {
+        padding: 14px;
+        margin-top: 18px;
+    }
+
+    .rules-box h2 {
+        font-size: 0.75rem;
+    }
+
+    .rules-box p,
+    .rules-box ul {
+        font-size: 0.88rem;
+    }
+}
+
+@media (max-width: 420px) {
+    .die {
+        width: 42px;
+        height: 42px;
+        font-size: 1rem;
+    }
+
+    .card-slot {
+        width: 42px;
+        height: 62px;
+        font-size: 0.78rem;
+    }
+
+    .suit-btn {
+        width: 46px;
+        height: 46px;
+        font-size: 1.4rem;
+    }
 }
