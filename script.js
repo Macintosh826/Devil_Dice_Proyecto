@@ -518,8 +518,6 @@ function playSelectedCards() {
         ceCurrentSuit = lastPlayed.suit;
     }
 
-    if (checkCrazyEightsWin()) return;
-
    var ceInfographics = [
     {
         src: "infografia_1_evolucion_mercado.png",
