@@ -369,6 +369,29 @@ var ceDrawnThisTurn = 0;
 var ceIsUserTurn = true;
 var ceIsGameOver = false;
 
+var ceInfographics = [
+    {
+        src: "infografia_1_evolucion_mercado.png",
+        alt: "Infografía 1: Evolución del Mercado",
+        caption: "Infografía 1: Evolución del Mercado"
+    },
+    {
+        src: "infografia_2_percepcion_valor.png",
+        alt: "Infografía 2: Percepción de Valor",
+        caption: "Infografía 2: Percepción de Valor"
+    },
+    {
+        src: "infografia_3_patrones_compra.png",
+        alt: "Infografía 3: Patrones de Compra",
+        caption: "Infografía 3: Patrones de Compra"
+    },
+    {
+        src: "infografia_4_backlog_digital.png",
+        alt: "Infografía 4: El Backlog Digital",
+        caption: "Infografía 4: El Backlog Digital"
+    }
+];
+
 function createCrazyEightsDeck() {
     ceDeck = [];
     for (var i = 0; i < suits.length; i++) {
@@ -518,7 +541,10 @@ function playSelectedCards() {
         ceCurrentSuit = lastPlayed.suit;
     }
 
-    if (checkCrazyEightsWin()) return;
+    if (checkCrazyEightsWin()) {
+        renderCrazyEightsBoard();
+        return;
+    }
 
     ceIsUserTurn = false;
     setCEStatus("Turno de la IA...");
@@ -526,28 +552,87 @@ function playSelectedCards() {
     setTimeout(botTurn, 1000);
 }
 
-var ceInfographics = [
-    {
-        src: "infografia_1_evolucion_mercado.png",
-        alt: "Infografía 1: Evolución del Mercado",
-        caption: "Infografía 1: Evolución del Mercado"
-    },
-    {
-        src: "infografia_2_percepcion_valor.png",
-        alt: "Infografía 2: Percepción de Valor",
-        caption: "Infografía 2: Percepción de Valor"
-    },
-    {
-        src: "infografia_3_patrones_compra.png",
-        alt: "Infografía 3: Patrones de Compra",
-        caption: "Infografía 3: Patrones de Compra"
-    },
-    {
-        src: "infografia_4_backlog_digital.png",
-        alt: "Infografía 4: El Backlog Digital",
-        caption: "Infografía 4: El Backlog Digital"
+function selectSuit(suit) {
+    ceCurrentSuit = suit;
+    var suitModal = document.getElementById('suit-modal');
+    if (suitModal) suitModal.classList.add('hidden');
+    playSound();
+
+    if (checkCrazyEightsWin()) {
+        renderCrazyEightsBoard();
+        return;
     }
-];
+
+    ceIsUserTurn = false;
+    setCEStatus("Palo cambiado a " + suit + ". Turno IA...");
+    renderCrazyEightsBoard();
+    setTimeout(botTurn, 1000);
+}
+
+function drawCardUser() {
+    if (!ceIsUserTurn || ceIsGameOver) return;
+    if (ceDeck.length === 0) return;
+
+    var drawnCard = ceDeck.pop();
+    ceUserHand.push(drawnCard);
+    ceDrawnThisTurn++;
+    playSound();
+    setCEStatus("Robaste una carta.");
+    renderCrazyEightsBoard();
+}
+
+function passTurn() {
+    if (!ceIsUserTurn || ceDrawnThisTurn === 0 || ceIsGameOver) return;
+    ceSelectedIndices = [];
+    ceDrawnThisTurn = 0;
+    ceIsUserTurn = false;
+    playSound();
+    setCEStatus("Pasaste turno.");
+    renderCrazyEightsBoard();
+    setTimeout(botTurn, 1000);
+}
+
+function botTurn() {
+    if (ceIsGameOver) return;
+
+    var topCard = ceDiscardPile[ceDiscardPile.length - 1];
+    var validIndices = [];
+
+    ceBotHand.forEach(function(card, idx) {
+        if (card.value === '8' || card.suit === ceCurrentSuit || card.value === topCard.value) {
+            validIndices.push(idx);
+        }
+    });
+
+    if (validIndices.length > 0) {
+        var playIndex = validIndices[0];
+        var playedCard = ceBotHand.splice(playIndex, 1)[0];
+        ceDiscardPile.push(playedCard);
+
+        if (playedCard.value === '8') {
+            ceCurrentSuit = '♠';
+            setCEStatus("La IA jugó un 8 y eligió ♠.");
+        } else {
+            ceCurrentSuit = playedCard.suit;
+            setCEStatus("La IA jugó " + playedCard.value + playedCard.suit + ".");
+        }
+
+        if (checkCrazyEightsWin()) {
+            renderCrazyEightsBoard();
+            return;
+        }
+    } else {
+        if (ceDeck.length > 0) {
+            ceBotHand.push(ceDeck.pop());
+            setCEStatus("La IA robó una carta.");
+        } else {
+            setCEStatus("La IA no pudo jugar ni robar.");
+        }
+    }
+
+    ceIsUserTurn = true;
+    renderCrazyEightsBoard();
+}
 
 function checkCrazyEightsWin() {
     if (ceUserHand.length === 0) {
