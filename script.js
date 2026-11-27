@@ -518,7 +518,15 @@ function playSelectedCards() {
         ceCurrentSuit = lastPlayed.suit;
     }
 
-   var ceInfographics = [
+    if (checkCrazyEightsWin()) return;
+
+    ceIsUserTurn = false;
+    setCEStatus("Turno de la IA...");
+    renderCrazyEightsBoard();
+    setTimeout(botTurn, 1000);
+}
+
+var ceInfographics = [
     {
         src: "infografia_1_evolucion_mercado.png",
         alt: "Infografía 1: Evolución del Mercado",
