@@ -520,88 +520,39 @@ function playSelectedCards() {
 
     if (checkCrazyEightsWin()) return;
 
-    ceIsUserTurn = false;
-    setCEStatus("Turno de la IA...");
-    renderCrazyEightsBoard();
-    setTimeout(botTurn, 1000);
-}
-
-function selectSuit(suit) {
-    ceCurrentSuit = suit;
-    var suitModal = document.getElementById('suit-modal');
-    if (suitModal) suitModal.classList.add('hidden');
-    playSound();
-
-    if (checkCrazyEightsWin()) return;
-
-    ceIsUserTurn = false;
-    setCEStatus("Palo cambiado a " + suit + ". Turno IA...");
-    renderCrazyEightsBoard();
-    setTimeout(botTurn, 1000);
-}
-
-function drawCardUser() {
-    if (!ceIsUserTurn || ceIsGameOver) return;
-    if (ceDeck.length === 0) return;
-
-    var drawnCard = ceDeck.pop();
-    ceUserHand.push(drawnCard);
-    ceDrawnThisTurn++;
-    playSound();
-    setCEStatus("Robaste una carta.");
-    renderCrazyEightsBoard();
-}
-
-function passTurn() {
-    if (!ceIsUserTurn || ceDrawnThisTurn === 0 || ceIsGameOver) return;
-    ceSelectedIndices = [];
-    ceDrawnThisTurn = 0;
-    ceIsUserTurn = false;
-    playSound();
-    setCEStatus("Pasaste turno.");
-    renderCrazyEightsBoard();
-    setTimeout(botTurn, 1000);
-}
-
-function botTurn() {
-    if (ceIsGameOver) return;
-
-    var topCard = ceDiscardPile[ceDiscardPile.length - 1];
-    var validIndices = [];
-
-    ceBotHand.forEach(function(card, idx) {
-        if (card.value === '8' || card.suit === ceCurrentSuit || card.value === topCard.value) {
-            validIndices.push(idx);
-        }
-    });
-
-    if (validIndices.length > 0) {
-        var playIndex = validIndices[0];
-        var playedCard = ceBotHand.splice(playIndex, 1)[0];
-        ceDiscardPile.push(playedCard);
-
-        if (playedCard.value === '8') {
-            ceCurrentSuit = '♠';
-        } else {
-            ceCurrentSuit = playedCard.suit;
-        }
-
-        if (checkCrazyEightsWin()) return;
-    } else {
-        if (ceDeck.length > 0) ceBotHand.push(ceDeck.pop());
+   var ceInfographics = [
+    {
+        src: "infografia_1_evolucion_mercado.png",
+        alt: "Infografía 1: Evolución del Mercado",
+        caption: "Infografía 1: Evolución del Mercado"
+    },
+    {
+        src: "infografia_2_percepcion_valor.png",
+        alt: "Infografía 2: Percepción de Valor",
+        caption: "Infografía 2: Percepción de Valor"
+    },
+    {
+        src: "infografia_3_patrones_compra.png",
+        alt: "Infografía 3: Patrones de Compra",
+        caption: "Infografía 3: Patrones de Compra"
+    },
+    {
+        src: "infografia_4_backlog_digital.png",
+        alt: "Infografía 4: El Backlog Digital",
+        caption: "Infografía 4: El Backlog Digital"
     }
-
-    ceIsUserTurn = true;
-    renderCrazyEightsBoard();
-}
+];
 
 function checkCrazyEightsWin() {
     if (ceUserHand.length === 0) {
         ceIsGameOver = true;
+        var randomIndex = Math.floor(Math.random() * ceInfographics.length);
+        var chosen = ceInfographics[randomIndex];
+
         document.getElementById('modal-title').innerText = "¡PREMIO: INFOGRAFÍA DE INVESTIGACIÓN!";
         document.getElementById('modal-body').innerHTML = `
-            <p>¡Ganaste en Ocho Loco! Has desbloqueado la infografía oficial del proyecto:</p>
-            <img src="infografia_1_evolucion_mercado.png" alt="Infografía Evolución del Mercado" class="modal-infographic">
+            <p>¡Ganaste en Ocho Loco! Has desbloqueado una infografía al azar (<strong>${chosen.caption}</strong>):</p>
+            <img src="${chosen.src}" alt="${chosen.alt}" class="modal-infographic">
         `;
         document.getElementById('info-modal').classList.remove('hidden');
         return true;
