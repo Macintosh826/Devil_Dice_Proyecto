@@ -247,23 +247,6 @@ function initCrescentGame() {
 }
 
 function renderCrescentBoard() {
-    outerPiles.forEach(function(pile, i) {
-            var slot = document.createElement('div');
-            slot.className = 'pile-slot';
-            if (pile.length > 0) {
-                var topCard = pile[pile.length - 1];
-                var isRed = ['♥','♦'].includes(topCard.suit);
-                var isSelected = selectedCard && selectedCard.pileIndex === i;
-                slot.innerHTML = '<div class="card-slot ' + (isRed ? 'red' : 'black') + (isSelected ? ' selected' : '') + '" onclick="selectOuterCard(' + i + ')">' + topCard.value + '<br>' + topCard.suit + '</div>';
-            }
-            container.appendChild(slot);
-        });
-    function selectOuterCard(pileIndex) {
-    if (outerPiles[pileIndex].length === 0) return;
-    selectedCard = { pileIndex: pileIndex, card: outerPiles[pileIndex][outerPiles[pileIndex].length - 1] };
-    playSound();
-    renderCrescentBoard();
-}
     foundationsTop.forEach(function(stack, i) {
         var el = document.getElementById('f-top-' + i);
         if (el) {
@@ -291,7 +274,8 @@ function renderCrescentBoard() {
             if (pile.length > 0) {
                 var topCard = pile[pile.length - 1];
                 var isRed = ['♥','♦'].includes(topCard.suit);
-                slot.innerHTML = '<div class="card-slot ' + (isRed ? 'red' : 'black') + '" onclick="selectOuterCard(' + i + ')">' + topCard.value + '<br>' + topCard.suit + '</div>';
+                var isSelected = selectedCard && selectedCard.pileIndex === i;
+                slot.innerHTML = '<div class="card-slot ' + (isRed ? 'red' : 'black') + (isSelected ? ' selected' : '') + '" onclick="selectOuterCard(' + i + ')">' + topCard.value + '<br>' + topCard.suit + '</div>';
             }
             container.appendChild(slot);
         });
@@ -302,6 +286,7 @@ function selectOuterCard(pileIndex) {
     if (outerPiles[pileIndex].length === 0) return;
     selectedCard = { pileIndex: pileIndex, card: outerPiles[pileIndex][outerPiles[pileIndex].length - 1] };
     playSound();
+    renderCrescentBoard();
 }
 
 function placeOnFoundation(type, foundationIndex) {
@@ -320,10 +305,12 @@ function placeOnFoundation(type, foundationIndex) {
             playSound();
         } else {
             selectedCard = null;
+            renderCrescentBoard();
             return;
         }
     } else {
         selectedCard = null;
+        renderCrescentBoard();
         return;
     }
 
@@ -347,6 +334,7 @@ function shuffleCrescent() {
         }
     });
 
+    selectedCard = null;
     playSound();
     renderCrescentBoard();
 }
