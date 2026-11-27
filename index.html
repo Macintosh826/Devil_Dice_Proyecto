@@ -214,14 +214,24 @@
                     <div id="gf-rank-buttons" class="gf-rank-btns"></div>
                 </div>
 
-                <!-- Mano del Jugador -->
-                <div class="hand-container">
-                    <div class="hand-label">TU MANO - LIBROS: <span id="gf-user-books">0</span></div>
-                    <div class="cards-row" id="gf-user-hand"></div>
-                </div>
-            </div>
+              <!-- Mano del Jugador -->
+        <div class="hand-container">
+            <div class="hand-label">TU MANO - LIBROS: <span id="gf-user-books">0</span></div>
+            <div class="cards-row" id="gf-user-hand"></div>
         </div>
-    </div>
+            </div> <!-- cierra #gf-play-area -->
+        </div> <!-- cierra .gofish-board -->
+
+        <aside class="rules-box">
+            <h2>CÓMO JUGAR VE A PESCAR (GO FISH)</h2>
+            <p>Reúne <strong>4 cartas del mismo rango</strong> para formar un <strong>libro</strong>. Gana quien tenga más libros al final de la partida.</p>
+            <ul>
+                <li><strong>Pedir cartas:</strong> En tu turno, elige un oponente (si hay más de 2 jugadores) y un rango que ya tengas en tu mano.</li>
+                <li><strong>¡Ve a pescar!:</strong> Si el rival no tiene ese rango, haz clic en <em>Mesa (Pescar)</em> para robar una carta; si sacas el rango pedido, repites turno.</li>
+                <li><strong>Recompensa:</strong> Al terminar la partida y mostrarse el resultado, podrás acceder al sitio web de la investigación.</li>
+            </ul>
+        </aside>
+    </div> <!-- cierra #gofish-game-section -->
 
     <!-- MODAL POPUP GENERAL -->
     <div id="info-modal" class="modal hidden">
@@ -243,16 +253,6 @@
                 <button class="suit-btn red" onclick="selectSuit('♦')">♦</button>
             </div>
         </div>
-        
-        <aside class="rules-box">
-            <h2>CÓMO JUGAR VE A PESCAR (GO FISH)</h2>
-            <p>Reúne <strong>4 cartas del mismo rango</strong> para formar un <strong>libro</strong>. Gana quien tenga más libros al final de la partida.</p>
-            <ul>
-                <li><strong>Pedir cartas:</strong> En tu turno, elige un oponente (si hay más de 2 jugadores) y un rango que ya tengas en tu mano.</li>
-                <li><strong>¡Ve a pescar!:</strong> Si el rival no tiene ese rango, haz clic en <em>Mesa (Pescar)</em> para robar una carta; si sacas el rango pedido, repites turno.</li>
-                <li><strong>Recompensa:</strong> Al terminar la partida y mostrarse el resultado, podrás acceder al sitio web de la investigación.</li>
-            </ul>
-        </aside>
     </div>
 
     <script src="script.js"></script>
